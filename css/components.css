@@ -84,7 +84,7 @@
               opacity   var(--dur-fast) var(--ease-out);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
   .nav { padding: var(--space-3) var(--space-4); }
   .nav__list {
     position: absolute;
@@ -193,7 +193,7 @@ section[data-section="hero"] { padding-block: 0; }
 /* Título grande estilo Unfold con palabras en italic */
 .display {
   font-family: var(--font-display);
-  font-weight: var(--fw-regular);
+  font-weight: var(--fw-medium);
   font-size: var(--fs-700);
   line-height: var(--lh-tight);
   letter-spacing: var(--tracking-tight);

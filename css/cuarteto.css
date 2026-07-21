@@ -47,7 +47,7 @@
 .page-hero__caption .eyebrow::before { color: var(--color-coral-soft); }
 .page-hero__quote {
   font-family: var(--font-display);
-  font-weight: var(--fw-regular);
+  font-weight: var(--fw-medium);
   font-size: var(--fs-700);
   line-height: var(--lh-tight);
   letter-spacing: var(--tracking-tight);
@@ -86,7 +86,7 @@
 .bio-page__head { margin-bottom: var(--space-7); max-width: 720px; }
 .bio-page__title {
   font-family: var(--font-display);
-  font-weight: var(--fw-regular);
+  font-weight: var(--fw-medium);
   font-size: var(--fs-800);
   line-height: var(--lh-tight);
   letter-spacing: var(--tracking-tight);
@@ -137,7 +137,7 @@
 .musicians__head { margin-bottom: var(--space-7); }
 .musicians__title {
   font-family: var(--font-display);
-  font-weight: var(--fw-regular);
+  font-weight: var(--fw-medium);
   font-size: var(--fs-700);
   line-height: var(--lh-tight);
   letter-spacing: var(--tracking-tight);
@@ -287,7 +287,7 @@
 .musician-modal__content .eyebrow::before { color: var(--color-coral-soft); }
 .musician-modal__name {
   font-family: var(--font-display);
-  font-weight: var(--fw-regular);
+  font-weight: var(--fw-medium);
   font-size: var(--fs-600);
   line-height: var(--lh-tight);
   letter-spacing: var(--tracking-tight);

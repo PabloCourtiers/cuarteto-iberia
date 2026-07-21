@@ -1,0 +1,180 @@
+/* =========================================================
+   PÁGINA DISCOGRAFÍA
+   Cabecera tipográfica + bloque "nuevo lanzamiento":
+   portada (izq) + ficha con tracklist (der).
+   ========================================================= */
+
+/* =====================================================
+   1) CABECERA
+   ===================================================== */
+.disco-header {
+  padding-top: clamp(8rem, 14vw, 13rem);
+  padding-bottom: clamp(2.5rem, 5vw, 5rem);
+  padding-inline: var(--gutter);
+}
+.disco-header__inner {
+  max-width: 1200px;
+  margin-inline: auto;
+}
+.disco-header__title {
+  font-family: var(--font-display);
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-800);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-display);
+  margin-top: var(--space-4);
+}
+
+/* =====================================================
+   2) NUEVO LANZAMIENTO — portada + ficha
+   ===================================================== */
+.release {
+  padding-block: 0 clamp(5rem, 10vw, 10rem);
+}
+.release__inner {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  display: grid;
+  grid-template-columns: minmax(0, 44%) 1fr;
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: start;
+}
+
+/* ---- Portada del CD ---- */
+.release__cover {
+  position: sticky;
+  top: clamp(6rem, 10vw, 8rem);
+}
+.release__art {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--color-teal);
+  box-shadow: var(--shadow-soft);
+}
+.release__art img {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+}
+/* Velo para legibilidad del texto de portada */
+.release__art-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: linear-gradient(180deg, rgba(10,20,22,0.55) 0%, transparent 42%);
+  pointer-events: none;
+}
+.release__art-artist {
+  font-family: var(--font-display);
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-200);
+  letter-spacing: var(--tracking-mega);
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.92);
+}
+.release__art-album {
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-600);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-tight);
+  color: #fff;
+  margin-top: var(--space-1);
+}
+
+/* ---- Ficha del lanzamiento ---- */
+.release__badge {
+  display: inline-block;
+  background: var(--color-coral-soft);
+  color: var(--color-paper);
+  font-family: var(--font-body);
+  font-size: var(--fs-100);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-pill);
+}
+.release__title {
+  font-family: var(--font-display);
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-700);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-display);
+  margin-top: var(--space-4);
+}
+.release__meta {
+  margin-top: var(--space-2);
+  font-family: var(--font-body);
+  font-size: var(--fs-300);
+  color: var(--color-muted);
+}
+.release__blurb {
+  margin-top: var(--space-5);
+  font-family: var(--font-body);
+  font-size: var(--fs-400);
+  line-height: 1.6;
+  color: rgba(26, 39, 50, 0.85);
+  max-width: 52ch;
+}
+
+/* ---- Tracklist ---- */
+.release__tracks {
+  margin-top: var(--space-6);
+  counter-reset: track;
+  border-top: 1px solid var(--color-line);
+}
+.release__tracks li {
+  counter-increment: track;
+  display: grid;
+  grid-template-columns: 2rem 1fr auto;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-line);
+}
+.release__tracks li::before {
+  content: counter(track, decimal-leading-zero);
+  font-family: var(--font-body);
+  font-size: var(--fs-200);
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+.release__track-name {
+  font-family: var(--font-body);
+  font-size: var(--fs-300);
+  color: var(--color-ink);
+}
+.release__track-dur {
+  font-family: var(--font-body);
+  font-size: var(--fs-200);
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Enlaces de escucha ---- */
+.release__links {
+  margin-top: var(--space-7);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 860px) {
+  .release__inner { grid-template-columns: 1fr; }
+  .release__cover {
+    position: static;
+    max-width: 420px;
+  }
+  .disco-header__title { font-size: var(--fs-700); }
+}

@@ -22,7 +22,7 @@
 }
 .manifesto-header__title {
   font-family: var(--font-display);
-  font-weight: var(--fw-regular);
+  font-weight: var(--fw-medium);
   font-size: var(--fs-800);
   line-height: var(--lh-tight);
   letter-spacing: var(--tracking-tight);
@@ -92,7 +92,7 @@
 /* Primer párrafo: más grande, hace de lead */
 .manifesto-text__lead {
   font-family: var(--font-display);
-  font-weight: var(--fw-regular);
+  font-weight: var(--fw-medium);
   font-size: var(--fs-600);
   line-height: var(--lh-snug);
   letter-spacing: var(--tracking-tight);

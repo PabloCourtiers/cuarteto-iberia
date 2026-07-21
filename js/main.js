@@ -62,6 +62,79 @@
     quartet.style.setProperty('--enter-delay',  '0s');
     quartet.style.setProperty('--enter-dur',    '3.5s');
   }
+
+  /* ----- 2b) Collage: parallax post-carga con el ratón -----
+     Cada pieza se mueve según la posición del cursor dentro del hero,
+     con una "profundidad" distinta por capa (las texturas de fondo
+     casi no se mueven, las fotos individuales más, el cuarteto —
+     protagonista y ya animado en su propia posición— se queda quieto
+     como ancla). Usa `translate` (independiente de `transform`), así
+     no interfiere con la animación de entrada ni con las rotaciones
+     fijas de cada pieza. Se desactiva en touch (sin puntero fino). */
+  const hasFinePointer = matchMedia('(pointer: fine)').matches;
+  if (hasFinePointer) {
+    const depthByClass = [
+      [/piece--(coral-tex|ink|shapes|platform)/, 2],
+      [/piece--(paper|newspaper|teal|coral)\b/,   3.5],
+      [/piece--(violinist|cellist)/,              6],
+    ];
+    const depthFor = (piece) => {
+      const match = depthByClass.find(([re]) => re.test(piece.className));
+      return match ? match[1] : 3;
+    };
+
+    const targets = others.map(piece => ({ piece, depth: depthFor(piece), x: 0, y: 0 }));
+    let targetX = 0.5, targetY = 0.5; // normalizado 0..1, centro por defecto
+    let loopRunning = false;
+
+    // Suavizado por interpolación (lerp) frame a frame — no usamos
+    // `transition` CSS porque no interpola bien un valor que depende
+    // de custom properties sin registrar (@property). EASE bajo =
+    // arrastre lento y suave (efecto "flotante", no un seguimiento directo).
+    const EASE = 0.02;
+    const SETTLE = 0.01; // por debajo de esto, para el loop (ahorra CPU)
+
+    const tick = () => {
+      const dx = (targetX - 0.5) * 2; // -1..1
+      const dy = (targetY - 0.5) * 2;
+      let stillMoving = false;
+
+      targets.forEach(t => {
+        const goalX = dx * t.depth;
+        const goalY = dy * t.depth * 0.6;
+        t.x += (goalX - t.x) * EASE;
+        t.y += (goalY - t.y) * EASE;
+        if (Math.abs(goalX - t.x) > SETTLE || Math.abs(goalY - t.y) > SETTLE) stillMoving = true;
+        t.piece.style.setProperty('--parallax-x', t.x.toFixed(2) + 'px');
+        t.piece.style.setProperty('--parallax-y', t.y.toFixed(2) + 'px');
+      });
+
+      if (stillMoving) {
+        requestAnimationFrame(tick);
+      } else {
+        loopRunning = false;
+      }
+    };
+
+    const ensureLoop = () => {
+      if (!loopRunning) {
+        loopRunning = true;
+        requestAnimationFrame(tick);
+      }
+    };
+
+    collage.addEventListener('pointermove', (e) => {
+      const rect = collage.getBoundingClientRect();
+      targetX = (e.clientX - rect.left) / rect.width;
+      targetY = (e.clientY - rect.top) / rect.height;
+      ensureLoop();
+    });
+
+    collage.addEventListener('pointerleave', () => {
+      targetX = 0.5; targetY = 0.5;
+      ensureLoop();
+    });
+  }
 })();
 
 /* ----- 3) Modales de músicos (página El Cuarteto) ----- */
