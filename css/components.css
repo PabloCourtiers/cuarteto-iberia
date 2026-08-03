@@ -92,7 +92,9 @@
     left: 0; right: 0;
     flex-direction: column;
     gap: var(--space-4);
-    background: var(--surface-nav);
+    /* Dropdown más opaco que la píldora del nav para que el
+       menú desplegable se lea bien sobre el contenido. */
+    background: rgba(255, 253, 248, 0.92);
     -webkit-backdrop-filter: blur(18px) saturate(140%);
             backdrop-filter: blur(18px) saturate(140%);
     border: 1px solid var(--surface-nav-border);

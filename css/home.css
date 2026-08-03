@@ -221,22 +221,25 @@
   z-index: 8;
   mix-blend-mode: hard-light;
 }
+/* Ancladas a la banda azul, igual que la foto del cuarteto: así se quedan
+   siempre bajo los pies del grupo y no flotando a media altura. */
 .piece--platform-1 {
-  top: 60%; left: 26%;
+  top: auto; bottom: calc(var(--band-height) + 7%); left: 26%;
   width: 50%;
   height: 11%;
   rotate: -1.5deg;
   opacity: 0.85;
 }
 .piece--platform-2 {
-  top: 66%; left: 30%;
+  top: auto; bottom: calc(var(--band-height) + 2.5%); left: 30%;
   width: 42%;
   height: 8%;
   rotate: 1deg;
   opacity: 0.7;
 }
 .piece--platform-3 {
-  top: 70%; left: 24%;
+  /* +1% para que la rotación no asome por debajo, sobre la banda azul */
+  top: auto; bottom: calc(var(--band-height) + 1%); left: 24%;
   width: 56%;
   height: 6%;
   rotate: -0.5deg;
@@ -253,13 +256,20 @@
   rotate: 2deg;
 }
 
-/* ---- FOTO DEL CUARTETO — protagonista, MÁS GRANDE ---- */
+/* ---- FOTO DEL CUARTETO — protagonista ----
+   Antes iba anclada al centro con un empujón de -100px: en pantallas bajas
+   (720-800 px de alto) el grupo se salía por arriba y el nav flotante caía
+   justo sobre las cabezas. Ahora se apoya sobre la banda azul y su alto es
+   exactamente el hueco libre entre el nav y esa banda, así que las cabezas
+   nunca quedan tapadas, sea cual sea la altura de la ventana. */
 .piece--quartet {
-  top: 50%; left: 11%;
-  translate: 0 calc(-50% - 100px);
-  width: 78%;
-  height: auto;
-  max-height: 95%;
+  top: auto;
+  bottom: var(--band-height);
+  left: 50%;
+  translate: -50% 0;
+  width: auto;
+  height: calc(100vh - 5rem - var(--band-height));
+  max-height: none;
   object-fit: contain;
   z-index: 13;
   filter: drop-shadow(0 14px 30px rgba(10, 10, 10, 0.18));
@@ -366,11 +376,14 @@
   .piece--ink-s,
   .piece--platform-3 { display: none; }
 
-  /* Protagonista: centrada, entera, entre el nav y la banda. */
+  /* Protagonista: centrada, entera, entre el nav y la banda.
+     `height: auto` revierte el alto calculado de escritorio. */
   .piece--quartet {
     top: 45%; left: 50%;
+    bottom: auto;
     translate: -50% -50%;
     width: min(94%, 460px);
+    height: auto;
     max-height: 62vh;
   }
 
@@ -411,9 +424,10 @@
   .piece--coral-tex-l { top: 28%; left: -14%; width: 42%; }
   .piece--coral-tex-s { top: 1%; left: -6%; width: 28%; }
 
-  /* Tarima gris bajo el grupo. */
-  .piece--platform-1 { top: 60%; left: 12%; width: 74%; }
-  .piece--platform-2 { top: 66%; left: 20%; width: 60%; }
+  /* Tarima gris bajo el grupo (`bottom: auto` revierte el anclaje a la
+     banda que usa escritorio). */
+  .piece--platform-1 { top: 60%; bottom: auto; left: 12%; width: 74%; }
+  .piece--platform-2 { top: 66%; bottom: auto; left: 20%; width: 60%; }
 }
 
 @media (max-width: 720px) {

@@ -22,6 +22,9 @@ site/
 │   └── contacto.css
 ├── js/
 │   └── main.js            ← Burger, animación del collage, lightbox
+├── tools/
+│   ├── defringe.py        ← Quita el halo blanco de fotos recortadas
+│   └── originales/        ← Copias previas al retoque (no se publican)
 └── assets/
     ├── fonts/             ← Inter Variable + The Future (5 pesos)
     ├── img/logo/
@@ -55,6 +58,29 @@ Para dominio propio (`cuartetoiberia.com`):
 ## Sistema de diseño
 
 Toda la "personalidad visual" vive en `css/tokens.css`. Para reutilizar el sistema en otro portfolio artístico, cambiar los valores de ese archivo y los contenidos. La estructura de componentes (nav pill, footer, eyebrow con ✱, botones pill, grid de agenda, masonry de galería, lightbox) es genérica.
+
+## Pendiente de publicar
+
+**Discografía.** La página `discografia.html` está terminada pero fuera del sitio
+hasta que el cuarteto anuncie el disco (mediados de septiembre de 2026). Para
+publicarla:
+
+1. Descomentar el `<li>` de "Discografía" en el menú y en el pie de las 8 páginas
+   (buscar `Discografia: oculta`).
+2. Borrar el `<meta name="robots" content="noindex, nofollow">` de `discografia.html`.
+
+## Retoque de recortes
+
+Las fotos recortadas sobre fondo claro arrastran un halo blanco en el borde, muy
+visible contra el papel crema del hero. `tools/defringe.py` lo corrige sin erosionar
+la silueta (la erosión se come cuerdas, arcos y mechones):
+
+```bash
+py tools/defringe.py entrada.webp salida.webp
+```
+
+Ya aplicado a `assets/img/home/photo-quartet.webp`; el original está en
+`tools/originales/`.
 
 ## Créditos
 

@@ -240,8 +240,23 @@
 .musician-modal__inner {
   display: grid;
   grid-template-columns: 38% 1fr;
-  height: 100%;
+  /* `minmax(0, …)` es imprescindible: sin él la fila del grid crece con el
+     texto (min-height: auto), el `overflow-y: auto` de la columna derecha
+     nunca se activa y la biografía se corta de golpe contra el borde del
+     <dialog>. Con esto, la columna scrollea. */
+  grid-template-rows: minmax(0, 1fr);
   max-height: 90vh;
+}
+/* Aviso visual de que queda texto por debajo: degradado sobre el borde
+   inferior de la columna de texto. */
+.musician-modal::after {
+  content: "";
+  position: absolute;
+  left: 38%; right: 0; bottom: 0;
+  height: 72px;
+  background: linear-gradient(180deg, rgba(10,10,10,0), var(--color-ink) 85%);
+  pointer-events: none;
+  z-index: 2;
 }
 .musician-modal__photo {
   position: relative;
@@ -257,10 +272,33 @@
 .musician-modal__content {
   position: relative;
   padding: clamp(2rem, 4vw, 3.5rem);
+  /* Hueco extra al final para que la última línea no quede bajo el
+     degradado de ::after. */
+  padding-bottom: calc(clamp(2rem, 4vw, 3.5rem) + 48px);
+  min-height: 0;          /* deja que el grid la encoja → habilita el scroll */
   overflow-y: auto;
+  overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
+  /* Barra de scroll siempre visible (Firefox + Chromium): el cuarteto no
+     veía que hubiese más texto debajo. */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(244, 240, 232, 0.35) rgba(244, 240, 232, 0.06);
+}
+.musician-modal__content::-webkit-scrollbar { width: 10px; }
+.musician-modal__content::-webkit-scrollbar-track {
+  background: rgba(244, 240, 232, 0.06);
+}
+.musician-modal__content::-webkit-scrollbar-thumb {
+  background: rgba(244, 240, 232, 0.32);
+  border-radius: var(--radius-pill);
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+.musician-modal__content::-webkit-scrollbar-thumb:hover {
+  background: rgba(244, 240, 232, 0.5);
+  background-clip: content-box;
 }
 .musician-modal__close {
   position: absolute;
@@ -309,10 +347,14 @@
 @media (max-width: 640px) {
   .musician-modal__inner {
     grid-template-columns: 1fr;
-    grid-template-rows: 40vh 1fr;
+    /* foto fija arriba + texto scrollable debajo (misma razón del
+       minmax(0,…) que en escritorio) */
+    grid-template-rows: 34vh minmax(0, 1fr);
   }
   .musician-modal__photo { min-height: 0; }
   .musician-modal__photo img { position: relative; width: 100%; height: 100%; inset: auto; object-fit: cover; }
+  /* el degradado cubre todo el ancho, no solo la columna derecha */
+  .musician-modal::after { left: 0; height: 56px; }
 }
 
 @media (max-width: 980px) {
